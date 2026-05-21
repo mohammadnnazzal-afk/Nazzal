@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نموذج تجديد بطاقة التأمين الصحي - جوال</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* استيراد خط DIN Next LT Arabic المعتمد والمميز للخدمات الحكومية والمؤسسية */
+        @font-face {
+            font-family: 'DIN Next LT Arabic';
+            src: url('https://qrcode.mada.org.qa/3d/fonts/DINNextLTArabic-Regular.woff2') format('woff2'),
+                 url('https://qrcode.mada.org.qa/3d/fonts/DINNextLTArabic-Regular.woff') format('woff'),
+                 url('https://qrcode.mada.org.qa/3d/fonts/DINNextLTArabic-Regular.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+        
+        body {
+            font-family: 'DIN Next LT Arabic', 'Segoe UI', Roboto, sans-serif;
+            background-color: #f8fafc;
+            color: #404041;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* تدرج ألوان جوال المخصص */
+        .jawwal-gradient {
+            background: linear-gradient(135deg, #0458a9 0%, #76bc21 100%);
+        }
+        
+        .jawwal-gradient-hover:hover {
+            background: linear-gradient(135deg, #034687 0%, #629d1b 100%);
+        }
+
+        .text-jawwal-blue {
+            color: #0458a9;
+        }
+
+        .text-jawwal-green {
+            color: #76bc21;
+        }
+
+        /* حركات ناعمة وتفاعلية مخصصة */
+        .custom-shadow {
+            box-shadow: 0 10px 25px -5px rgba(4, 88, 169, 0.05), 0 8px 16px -6px rgba(118, 188, 33, 0.05);
+        }
+
+        .card-active-blue {
+            border-color: #0458a9;
+            background-color: rgba(4, 88, 169, 0.02);
+            box-shadow: 0 0 0 1px #0458a9;
+        }
+
+        .card-active-green {
+            border-color: #76bc21;
+            background-color: rgba(118, 188, 33, 0.02);
+            box-shadow: 0 0 0 1px #76bc21;
+        }
+
+        .transition-all-custom {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* نمط تخصيص حقول التاريخ لتظهر بشكل أنيق */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            background: transparent;
+            bottom: 0;
+            color: transparent;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: auto;
+            height: auto;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-[#76bc21]/20 selection:text-[#0458a9]">
+
+    <!-- رأس الصفحة مع هوية وشعار شركة جوال الرسمية -->
+    <header class="bg-white border-b-4 border-[#76bc21] shadow-sm sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-3 sm:py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <!-- الشعار الرسمي -->
+            <div class="flex items-center gap-4">
+                <img src="لوجو -01.png" alt="جوال - Jawwal" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/e/e3/Jawwal_Logo.svg'; this.onerror=null;" class="h-12 sm:h-14 w-auto object-contain transition-transform duration-300 hover:scale-105">
+                <div class="h-8 w-[1px] bg-slate-200 hidden sm:block"></div>
+                <div class="text-right">
+                    <h1 class="text-base sm:text-lg font-bold text-[#0458a9]">طلب تجديد بطاقة التأمين الصحي</h1>
+                    <p class="text-[10px] sm:text-xs text-[#76bc21] font-medium tracking-wide">الخدمات الإلكترونية للموظفين</p>
+                </div>
+            </div>
+            
+            <div class="text-left text-[10px] sm:text-xs text-slate-400 font-medium bg-slate-50 px-3 py-1.5 rounded-full border border-slate-100">
+                شركة الاتصالات الخلوية الفلسطينية - جوال
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي للنموذج -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-8">
+        
+        <!-- بطاقة تنبيه وتعليمات أساسية للهوية مع المقدمة الجديدة المعتمدة -->
+        <div class="bg-white rounded-3xl p-6 mb-8 border-r-4 border-[#0458a9] shadow-sm flex items-start gap-4 transition-all duration-300 hover:shadow-md">
+            <div class="bg-blue-50/80 text-[#0458a9] p-3.5 rounded-2xl flex-shrink-0">
+                <i class="fa-solid fa-circle-info text-2xl"></i>
+            </div>
+            <div class="text-xs sm:text-sm leading-relaxed text-slate-600 space-y-1">
+                <strong class="text-[#0458a9] text-sm sm:text-base block font-bold">الزميلات والزملاء الأعزاء،</strong>
+                <p class="font-medium text-slate-600">يرجى تعبئة نموذج تحديث البيانات بدقة. يُتاح تقديم طلب واحد فقط مرتبط بالرقم الوظيفي، ويمكن تعديل البيانات لاحقًا عبر إدخال الرقم الوظيفي ليتم تحديثها مباشرة على نفس الطلب المعتمد.</p>
+            </div>
+        </div>
+
+        <!-- مؤشر وتنبيه حالة النموذج (طلب جديد أم تحديث طلب سابق) -->
+        <div id="formModeBanner" class="hidden mb-6 bg-amber-50 border border-amber-200 text-amber-900 rounded-3xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm transition-all duration-300">
+            <div class="flex items-center gap-3.5">
+                <span class="w-10 h-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-lg shadow-sm"><i class="fa-solid fa-user-pen"></i></span>
+                <div class="text-right">
+                    <h4 class="font-bold text-xs sm:text-sm">نمط تحديث وتعديل البيانات نشط الآن</h4>
+                    <p class="text-[11px] text-amber-700 mt-0.5">تم العثور على طلب سابق بالرقم الوظيفي المدخل. أي تعديلات تقوم بها سيتم حفظها على نفس الطلب.</p>
+                </div>
+            </div>
+            <button type="button" onclick="resetForm()" class="w-full sm:w-auto px-4 py-2 bg-white border border-amber-200 hover:bg-amber-100 rounded-xl text-xs font-bold text-amber-800 transition-all-custom shadow-xs">
+                بدء طلب جديد
+            </button>
+        </div>
+
+        <form id="insuranceRenewalForm" onsubmit="submitForm(event)" class="space-y-8">
+
+            <!-- تخزين الصور المرفوعة كـ Base64 لتمكين الاسترجاع المباشر -->
+            <input type="hidden" id="employeePhotoBase64">
+            <input type="hidden" id="fatherPhotoBase64">
+            <input type="hidden" id="motherPhotoBase64">
+
+            <!-- القسم الأول: بيانات الموظف صاحب الطلب -->
+            <div class="bg-white rounded-3xl border border-slate-200/60 shadow-sm overflow-hidden custom-shadow transition-all duration-300 hover:shadow-md">
+                <div class="bg-slate-50/80 border-b border-slate-100 px-6 py-4 flex items-center justify-between">
+                    <div class="flex items-center gap-3.5">
+                        <span class="w-8 h-8 bg-[#0458a9] text-white rounded-xl flex items-center justify-center text-sm font-bold shadow-sm shadow-[#0458a9]/20">1</span>
+                        <h3 class="font-bold text-[#0458a9] text-sm sm:text-base">بيانات الموظف الأساسية (صاحب البطاقة)</h3>
+                    </div>
+                    <span id="formStatusBadge" class="text-[10px] sm:text-xs bg-blue-100 text-[#0458a9] px-3.5 py-1.5 rounded-full font-bold">طلب جديد</span>
+                </div>
+
+                <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- الرقم الوظيفي (7 خانات على الأقل) -->
+                    <div class="space-y-2 col-span-1 md:col-span-2">
+                        <label class="block text-xs sm:text-sm font-bold text-slate-700">الرقم الوظيفي للموظف <span class="text-red-500">*</span></label>
+                        <div class="relative group">
+                            <span class="absolute right-4 top-3.5 text-slate-400 group-focus-within:text-[#0458a9] transition-colors"><i class="fa-solid fa-hashtag text-sm"></i></span>
+                            <input type="text" id="jobID" required minlength="7" placeholder="الرجاء كتابة رقمك الوظيفي المكون من 7 خانات للبدء"
+                                oninput="this.value = this.value.replace(/[^0-9]/g, ''); lookupEmployeeRequest(this.value);"
+                                class="w-full pr-11 pl-4 py-3 bg-slate-50/50 border border-slate-200 rounded-2xl focus:bg-white border-jawwal-blue transition-all duration-300 text-sm outline-none font-bold placeholder-slate-400">
+                        </div>
+                        <p id="lookupNotice" class="text-[11px] text-slate-400 font-light pr-1">بمجرد إدخال رقمك الوظيفي المعتمد، سنقوم بفحص وتحديث طلبك تلقائياً.</p>
+                    </div>
+
+                    <!-- الاسم الرباعي -->
+                    <div class="space-y-2 col-span-1 md:col-span-2">
+                        <label class="block text-xs sm:text-sm font-bold text-slate-700">الاسم الرباعي كاملاً <span class="text-red-500">*</span></label>
+                        <div class="relative group">
+                            <span class="absolute right-4 top-3.5 text-slate-400 group-focus-within:text-[#0458a9] transition-colors"><i class="fa-solid fa-user text-sm"></i></span>
+                            <input type="text" id="employeeName" required placeholder="الاسم الأول - الأب - الجد - العائلة (كما في الهوية)"
+                                onchange="validateArabicQuadName(this)"
+                                class="w-full pr-11 pl-4 py-3 bg-slate-50/50 border border-slate-200 rounded-2xl focus:bg-white border-jawwal-blue transition-all duration-300 text-sm outline-none placeholder-slate-400">
+                        </div>
+                        <p id="nameError" class="text-red-500 text-[11px] hidden pr-1">الرجاء إدخال الاسم الرباعي كاملاً (4 أسماء على الأقل باللغة العربية)</p>
+                    </div>
+
+                    <!-- رقم الهوية الوطنية أو الإقامة (9 خانات) -->
+                    <div class="space-y-2">
+                        <label class="block text-xs sm:text-sm font-bold text-slate-700">رقم الهوية <span class="text-red-500">*</span></label>
+                        <div class="relative group">
+                            <span class="absolute right-4 top-3.5 text-slate-400 group-focus-within:text-[#0458a9] transition-colors"><i class="fa-solid fa-address-card text-sm"></i></span>
+                            <input type="text" id="employeeID" required maxlength="9" placeholder="رقم الهوية المكون من 9 خانات"
+                                oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                                class="w-full pr-11 pl-4 py-3 bg-slate-50/50 border border-slate-200 rounded-2xl focus:bg-white border-jawwal-blue transition-all duration-300 text-sm outline-none placeholder-slate-400">
+                        </div>
+                    </div>
+
+                    <!-- تاريخ الميلاد -->
+                    <div class="space-y-2">
+                        <label class="block text-xs sm:text-sm font-bold text-slate-700">تاريخ الميلاد <span class="text-red-500">*</span></label>
+                        <div class="relative group">
+                            <span class="absolute right-4 top-3.5 text-slate-400 group-focus-within:text-[#0458a9] transition-colors"><i class="fa-solid fa-calendar-days text-sm text-slate-400"></i></span>
+                            <input type="date" id="employeeDOB" required
+                                class="w-full pr-11 pl-4 py-3 bg-slate-50/50 border border-slate-200 rounded-2xl focus:bg-white border-jawwal-blue transition-all duration-300 text-sm outline-none text-slate-700">
+                        </div>
+                    </div>
+
+                    <!-- الجنس -->
+                    <div class="space-y-2 col-span-1 md:col-span-2">
+                        <label class="block text-xs sm:text-sm font-bold text-slate-700">تحديد الجنس <span class="text-red-500">*</span></label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <label id="employeeGenderMaleLabel" class="border border-slate-200 rounded-2xl p-3.5 flex items-center justify-center gap-3.5 cursor-pointer hover:bg-slate-50/80 transition-all duration-300 select-none">
+                                <input type="radio" name="employeeGender" id="genderMale" value="ذكر" required onchange="handleGenderUIChange('employee', 'ذكر')" class="w-4.5 h-4.5 text-[#0458a9] focus:ring-[#0458a9] accent-[#0458a9]">
+                                <span class="text-sm font-bold text-slate-700"><i class="fa-solid fa-mars ml-1 text-blue-500"></i>ذكر</span>
+                            </label>
+                            <label id="employeeGenderFemaleLabel" class="border border-slate-200 rounded-2xl p-3.5 flex items-center justify-center gap-3.5 cursor-pointer hover:bg-slate-50/80 transition-all duration-300 select-none">
+                                <input type="radio" name="employeeGender" id="genderFemale" value="أنثى" required onchange="handleGenderUIChange('employee', 'أنثى')" class="w-4.5 h-4.5 text-[#0458a9] focus:ring-[#0458a9] accent-[#0458a9]">
+                                <span class="text-sm font-bold text-slate-700"><i class="fa-solid fa-venus ml-1 text-pink-500"></i>أنثى</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- صورة صاحب البطاقة الشخصية -->
+                    <div class="space-y-2 md:col-span-2">
+                        <label class="block text-xs sm:text-sm font-bold text-slate-700">الصورة الشخصية لصاحب البطاقة <span class="text-red-500">*</span></label>
+                        <div class="flex flex-col sm:flex-row items-center gap-5 p-5 border border-dashed border-slate-300 rounded-3xl bg-slate-50/30 transition-all hover:bg-slate-50/50">
+                            <label class="w-full sm:w-auto px-6 py-3 bg-white border border-slate-200 hover:border-[#0458a9] text-[#0458a9] rounded-2xl text-xs font-bold text-center cursor-pointer transition-all duration-300 shadow-xs flex items-center justify-center gap-2 flex-shrink-0">
+                                <i class="fa-solid fa-cloud-arrow-up text-base"></i>
+                                <span>رفع الصورة الشخصية</span>
+                                <input type="file" id="employeePhotoInput" accept="image/*" onchange="handleImageUpload(this, 'employeePhotoPreview', 'employeePhotoContainer', 'employeePhotoBase64')" class="hidden">
+                            </label>
+                            
+                            <div class="text-xs text-slate-400 text-center sm:text-right flex-grow">
+                                <span>يرجى إرفاق صورة شخصية رسمية واضحة الملامح وبحجم أقل من 5 ميجابايت لضمان مطابقتها للمواصفات الرسمية.</span>
+                            </div>
+                            
+                            <!-- معاينة الصورة المرفوعة -->
+                            <div id="employeePhotoContainer" class="hidden mr-auto w-20 h-20 rounded-2xl border-2 border-white ring-4 ring-slate-100 overflow-hidden relative shadow-md flex-shrink-0 transition-transform duration-300 hover:scale-105">
+                                <img id="employeePhotoPreview" class="w-full h-full object-cover" src="#" alt="صورة الموظف">
+                                <button type="button" onclick="clearUploadedImage('employeePhotoInput', 'employeePhotoPreview', 'employeePhotoContainer', 'employeePhotoBase64')" class="absolute inset-0 bg-red-600/80 text-white flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity" title="حذف الصورة">
+                                    <i class="fa-solid fa-trash-can text-base animate-bounce"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- القسم الثاني: تحديد الحالة الاجتماعية والتابعين ديناميكياً -->
+            <div class="bg-white rounded-3xl border border-slate-200/60 shadow-sm overflow-hidden custom-shadow transition-all duration-300 hover:shadow-md">
+                <div class="bg-slate-50/80 border-b border-slate-100 px-6 py-4 flex items-center gap-3.5">
+                    <span class="w-8 h-8 bg-[#0458a9] text-white rounded-xl flex items-center justify-center text-sm font-bold shadow-sm shadow-[#0458a9]/20">2</span>
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base">تحديد الحالة الاجتماعية والتابعين</h3>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- خيار أعزب -->
+                        <label id="statusSingleLabel" onclick="toggleSocialStatus('single')" class="border-2 border-slate-200 rounded-2xl p-5 flex items-start gap-4 cursor-pointer hover:bg-slate-50/50 transition-all duration-300 select-none">
+                            <input type="radio" name="socialStatus" id="statusSingle" value="أعزب" required class="w-5 h-5 mt-1 text-[#0458a9] focus:ring-[#0458a9] accent-[#0458a9]">
+                            <div class="text-right">
+                                <span class="block text-sm font-bold text-slate-800">أعزب</span>
+                                <span class="block text-xs text-slate-400 mt-1 leading-normal">سيتم الاكتفاء بتجديد وتحديث بياناتك الشخصية الفردية فقط.</span>
+                            </div>
+                        </label>
+                        <!-- خيار متزوج -->
+                        <label id="statusMarriedLabel" onclick="toggleSocialStatus('married')" class="border-2 border-slate-200 rounded-2xl p-5 flex items-start gap-4 cursor-pointer hover:bg-slate-50/50 transition-all duration-300 select-none">
+                            <input type="radio" name="socialStatus" id="statusMarried" value="متزوج" required class="w-5 h-5 mt-1 text-[#0458a9] focus:ring-[#0458a9] accent-[#0458a9]">
+                            <div class="text-right">
+                                <span class="block text-sm font-bold text-slate-800">متزوج</span>
+                                <span class="block text-xs text-slate-400 mt-1 leading-normal">يتيح لك إضافة أفراد عائلتك المكفولين في التأمين (الزوجة، الأبناء).</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- الحقل الخاص بالتابعين والمستفيدين (يفتح في حال متزوج ويختفي في حال أعزب) -->
+                    <div id="dependentsWrapper" class="hidden transition-height opacity-0 scale-95 origin-top space-y-5">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-t border-slate-100 pt-5">
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm sm:text-base">بيانات أفراد العائلة التابعين للتأمين</h4>
+                                <p class="text-xs text-slate-400 mt-1">الرجاء إضافة وتحديث كافة المستفيدين مع مراعاة دقة صلة القرابة والبيانات.</p>
+                            </div>
+                            <button type="button" onclick="addNewDependentRow()" class="w-full sm:w-auto px-5 py-2.5 bg-[#0458a9] hover:bg-[#034687] text-white rounded-2xl text-xs font-bold shadow-sm transition-all duration-300 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-user-plus text-xs"></i>
+                                <span>إضافة تابع جديد</span>
+                            </button>
+                        </div>
+
+                        <!-- الحاوية الأساسية للأسطر المضافة للتابعين -->
+                        <div id="dependentsContainer" class="space-y-5">
+                            <!-- التنبيه الافتراضي بعدم وجود تابعين بعد -->
+                            <div id="noDependentsText" class="text-center py-10 text-slate-400 bg-slate-50/80 rounded-3xl border border-dashed border-slate-200">
+                                <div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-slate-350 text-xl mx-auto mb-3">
+                                    <i class="fa-solid fa-users-slash"></i>
+                                </div>
+                                <p class="text-xs font-bold text-slate-700">لم يتم إضافة أي تابعين بعد.</p>
+                                <p class="text-[11px] text-slate-400 mt-1">اضغط على زر "إضافة تابع جديد" لإدراج المستفيدين من عائلتك.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- القسم الثالث: رعاية تأمين الوالدين (الأب / الأم) -->
+            <div class="bg-white rounded-3xl border border-slate-200/60 shadow-sm overflow-hidden custom-shadow transition-all duration-300 hover:shadow-md">
+                <div class="bg-slate-50/80 border-b border-slate-100 px-6 py-4 flex items-center justify-between">
+                    <div class="flex items-center gap-3.5">
+                        <span class="w-8 h-8 bg-[#0458a9] text-white rounded-xl flex items-center justify-center text-sm font-bold shadow-sm shadow-[#0458a9]/20">3</span>
+                        <h3 class="font-bold text-slate-800 text-sm sm:text-base">تأمين الوالدين (الأب / الأم)</h3>
+                    </div>
+                    <span class="text-xs bg-emerald-100 text-[#76bc21] px-3.5 py-1.5 rounded-full font-bold"><i class="fa-solid fa-people-roof ml-1"></i>رعاية الوالدين</span>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <!-- سؤال الرغبة في الإضافة -->
+                    <div class="space-y-3">
+                        <label class="block text-xs sm:text-sm font-bold text-slate-755">هل ترغب في إدراج الوالدين (الأب / الأم) في طلب التأمين الصحي؟ <span class="text-red-500">*</span></label>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- نعم -->
+                            <label id="parentsYesLabel" onclick="toggleParentsSection('yes')" class="border-2 border-slate-200 rounded-2xl p-5 flex items-start gap-4 cursor-pointer hover:bg-slate-50/50 transition-all duration-300 select-none">
+                                <input type="radio" name="addParentsRadio" id="parentsYes" value="نعم" required class="w-5 h-5 mt-1 text-[#0458a9] focus:ring-[#0458a9] accent-[#0458a9]">
+                                <div class="text-right">
+                                    <span class="block text-sm font-bold text-slate-800">نعم، أرغب بإضافة الوالدين</span>
+                                    <span class="block text-xs text-slate-400 mt-1 leading-normal">سيتم فتح واجهة مخصصة لتعبئة بيانات الأب و/أو الأم.</span>
+                                </div>
+                            </label>
+                            <!-- لا -->
+                            <label id="parentsNoLabel" onclick="toggleParentsSection('no')" class="border-2 border-slate-200 rounded-2xl p-5 flex items-start gap-4 cursor-pointer hover:bg-slate-50/50 transition-all duration-300 select-none">
+                                <input type="radio" name="addParentsRadio" id="parentsNo" value="لا" checked required class="w-5 h-5 mt-1 text-[#0458a9] focus:ring-[#0458a9] accent-[#0458a9]">
+                                <div class="text-right">
+                                    <span class="block text-sm font-bold text-slate-800">لا، لا أرغب / لا يوجد</span>
+                                    <span class="block text-xs text-slate-400 mt-1 leading-normal">تجاوز هذه الخطوة دون أي حقول إلزامية أو استثنائية.</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- حاوية إدخال بيانات الوالدين عند اختيار نعم -->
+                    <div id="parentsContainer" class="hidden transition-height opacity-0 scale-95 origin-top space-y-6 border-t border-slate-100 pt-6">
+                        <div class="bg-blue-50/60 text-[#0458a9] p-3.5 rounded-2xl text-xs flex items-center gap-2.5">
+                            <i class="fa-solid fa-circle-exclamation text-sm text-[#76bc21]"></i>
+                            <span class="font-medium">يرجى تفعيل خيار إضافة الوالد لتظهر الخانات المخصصة له وتعبئتها بدقة:</span>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            
+                            <!-- إضافة الأب -->
+                            <div class="border border-slate-200 rounded-2xl p-5 bg-slate-50/30 space-y-4 transition-all hover:border-slate-300">
+                                <label class="flex items-center gap-2.5 cursor-pointer pb-2.5 border-b border-slate-100">
+                                    <input type="checkbox" id="addFatherCheck" onchange="toggleParentForm('father')" class="w-4.5 h-4.5 text-[#0458a9] focus:ring-[#0458a9] rounded accent-[#0458a9]">
+                                    <span class="text-sm font-bold text-[#0458a9]"><i class="fa-solid fa-user-tie ml-1.5 text-base"></i>إضافة بيانات الأب</span>
+                                </label>
+                                
+                                <!-- حقول بيانات الأب -->
+                                <div id="fatherForm" class="hidden space-y-4">
+                                    <div class="space-y-1">
+                                        <label class="block text-xs font-bold text-slate-700">الاسم الرباعي للأب <span class="text-red-500">*</span></label>
+                                        <input type="text" id="fatherName" placeholder="الاسم رباعياً للأب" onchange="validateArabicQuadName(this)" class="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0458a9] text-xs outline-none transition-all">
+                                    </div>
+                                    <div class="space-y-1">
+                                        <label class="block text-xs font-bold text-slate-700">رقم هوية الأب <span class="text-red-500">*</span></label>
+                                        <input type="text" id="fatherID" maxlength="9" placeholder="رقم الهوية (9 خانات)" oninput="this.value = this.value.replace(/[^0-9]/g, '')" class="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0458a9] text-xs outline-none transition-all">
+                                    </div>
+                                    <div class="space-y-1">
+                                        <label class="block text-xs font-bold text-slate-700">تاريخ ميلاد الأب <span class="text-red-500">*</span></label>
+                                        <input type="date" id="fatherDOB" class="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0458a9] text-xs outline-none text-slate-700 transition-all">
+                                    </div>
+                                    <div class="space-y-1">
+                                        <label class="block text-xs font-bold text-slate-500">الجنس</label>
+                                        <input type="text" value="ذكر" readonly class="w-full px-4 py-2.5 bg-slate-100 text-slate-500 border border-slate-200 rounded-xl text-xs outline-none font-bold">
+                                    </div>
+                                    
+                                    <!-- صورة الأب -->
+                                    <div class="space-y-1">
+                                        <label class="block text-xs font-bold text-slate-700">صورة الأب الشخصية <span class="text-red-500">*</span></label>
+                                        <div class="flex items-center gap-3 p-2 bg-white border border-slate-200 rounded-xl">
+                                            <label class="flex-grow text-center py-2 px-3 bg-slate-50 border border-dashed border-slate-300 rounded-lg cursor-pointer hover:bg-slate-100 transition-all text-[11px] font-bold text-slate-600">
+                                                <i class="fa-solid fa-camera text-[#0458a9] ml-1"></i>
+                                                <span>رفع صورة الأب</span>
+                                                <input type="file" id="fatherPhotoInput" accept="image/*" onchange="handleImageUpload(this, 'fatherPhotoPreview', 'fatherPhotoContainer', 'fatherPhotoBase64')" class="hidden">
+                                            </label>
+                                            <div id="fatherPhotoContainer" class="hidden w-11 h-11 rounded-lg border border-slate-200 overflow-hidden relative flex-shrink-0">
+                                                <img id="fatherPhotoPreview" class="w-full h-full object-cover" src="#" alt="صورة الأب">
+                                                <button type="button" onclick="clearUploadedImage('fatherPhotoInput', 'fatherPhotoPreview', 'fatherPhotoContainer', 'fatherPhotoBase64')" class="absolute inset-0 bg-red-600/80 text-white flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                                                    <i class="fa-solid fa-xmark text-xs"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- إضافة الأم -->
+                            <div class="border border-slate-200 rounded-2xl p-5 bg-slate-50/30 space-y-4 transition-all hover:border-slate-300">
+                                <label class="flex items-center gap-2.5 cursor-pointer pb-2.5 border-b border-slate-100">
+                                    <input type="checkbox" id="addMotherCheck" onchange="toggleParentForm('mother')" class="w-4.5 h-4.5 text-[#0458a9] focus:ring-[#0458a9] rounded accent-[#0458a9]">
+                                    <span class="text-sm font-bold text-[#0458a9]"><i class="fa-solid fa-user-nurse ml-1.5 text-base"></i>إضافة بيانات الأم</span>
+                                </label>
+                                
+                                <!-- hقول بيانات الأم -->
+                                <div id="motherForm" class="hidden space-y-4">
+                                    <div class="space-y-1">
+                                        <label class="block text-xs font-bold text-slate-755">الاسم الرباعي للأم <span class="text-red-500">*</span></label>
+                                        <input type="text" id="motherName" placeholder="الاسم رباعياً للأم" onchange="validateArabicQuadName(this)" class="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0458a9] text-xs outline-none transition-all">
+                                    </div>
+                                    <div class="space-y-1">
+                                        <label class="block text-xs font-bold text-slate-750">رقم هوية الأم <span class="text-red-500">*</span></label>
+                                        <input type="text" id="motherID" maxlength="9" placeholder="رقم الهوية (9 خانات)" oninput="this.value = this.value.replace(/[^0-9]/g, '')" class="w-full px-3 py-2.5 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0458a9] text-xs outline-none transition-all">
+                                    </div>
+                                    <div class="space-y-1">
+                                        <label class="block text-xs font-bold text-slate-755">تاريخ ميلاد الأم <span class="text-red-500">*</span></label>
+                                        <input type="date" id="motherDOB" class="w-full px-3 py-2.5 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0458a9] text-xs outline-none text-slate-700 transition-all">
+                                    </div>
+                                    <div class="space-y-1">
+                                        <label class="block text-xs font-bold text-slate-500">الجنس</label>
+                                        <input type="text" value="أنثى" readonly class="w-full px-4 py-2.5 bg-slate-100 text-slate-500 border border-slate-200 rounded-xl text-xs outline-none font-bold">
+                                    </div>
+                                    
+                                    <!-- صورة الأم -->
+                                    <div class="space-y-1">
+                                        <label class="block text-xs font-bold text-slate-750">صورة الأم الشخصية <span class="text-red-500">*</span></label>
+                                        <div class="flex items-center gap-3 p-2 bg-white border border-slate-200 rounded-xl">
+                                            <label class="flex-grow text-center py-2 px-3 bg-slate-50 border border-dashed border-slate-300 rounded-lg cursor-pointer hover:bg-slate-100 transition-all text-[11px] font-bold text-slate-600">
+                                                <i class="fa-solid fa-camera text-[#0458a9] ml-1"></i>
+                                                <span>رفع صورة الأم</span>
+                                                <input type="file" id="motherPhotoInput" accept="image/*" onchange="handleImageUpload(this, 'motherPhotoPreview', 'motherPhotoContainer', 'motherPhotoBase64')" class="hidden">
+                                            </label>
+                                            <div id="motherPhotoContainer" class="hidden w-11 h-11 rounded-lg border border-slate-200 overflow-hidden relative flex-shrink-0">
+                                                <img id="motherPhotoPreview" class="w-full h-full object-cover" src="#" alt="صورة الأم">
+                                                <button type="button" onclick="clearUploadedImage('motherPhotoInput', 'motherPhotoPreview', 'motherPhotoContainer', 'motherPhotoBase64')" class="absolute inset-0 bg-red-600/80 text-white flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                                                    <i class="fa-solid fa-xmark text-xs"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- أزرار الإرسال والحفظ الملونة بتدرجات جوال -->
+            <div class="flex items-center justify-end gap-4 p-4 bg-slate-100 rounded-2xl">
+                <button type="button" onclick="resetForm()" class="px-5 py-3 bg-white border border-slate-200 rounded-xl text-slate-700 text-xs font-bold hover:bg-slate-50 transition-all-custom">
+                    إلغاء وإعادة تعيين
+                </button>
+                <button type="submit" id="submitBtn" class="px-8 py-3 jawwal-gradient jawwal-gradient-hover text-white rounded-xl text-xs font-bold shadow-md transition-all-custom flex items-center gap-2">
+                    <span id="submitBtnText">اعتماد الطلب</span>
+                    <i class="fa-solid fa-paper-plane text-[10px]"></i>
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <!-- نافذة منبثقة بنجاح استلام المعاملة (إيصال استلام رسمي فاخر ومحكم ومستوحى من تصميم قسائم جوال) -->
+    <div id="successReceiptModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-[100] hidden transition-all duration-300">
+        <div class="bg-white rounded-3xl p-6 max-w-lg w-full mx-4 shadow-2xl border border-slate-100 scale-95 transition-all">
+            <div class="text-center space-y-2">
+                <!-- شعار جوال الصغير في المودال للموثوقية -->
+                <div class="flex justify-center mb-3">
+                    <img src="لوجو -01.png" alt="جوال" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/e/e3/Jawwal_Logo.svg'; this.onerror=null;" class="h-10 object-contain">
+                </div>
+                <div class="w-14 h-14 bg-emerald-50 text-[#76bc21] rounded-full flex items-center justify-center text-2xl mx-auto border border-emerald-100 shadow-xs">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h3 id="modalTitle" class="text-base sm:text-lg font-bold text-[#0458a9]">تم اعتماد طلب تجديد التأمين الصحي</h3>
+                <p id="modalDesc" class="text-xs text-slate-400">لقد تم حفظ وتوثيق طلبك في خوادم شؤون الموظفين بسلام.</p>
+            </div>
+
+            <!-- بطاقة إيصال استلام المعاملة بتصميم جوال المبتكر (Official Voucher) -->
+            <div id="receiptDetails" class="bg-slate-50 rounded-2xl p-5 border border-slate-200 mt-5 space-y-4 text-xs relative overflow-hidden">
+                <!-- تصميم خط الحافة المنقطة في الكارت لإضفاء مظهر الإيصالات الورقية الرسمية -->
+                <div class="absolute -top-1 left-0 right-0 h-1 flex justify-between gap-1 overflow-hidden">
+                    <div class="flex-grow border-t-4 border-dashed border-slate-200"></div>
+                </div>
+
+                <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                    <div class="text-right">
+                        <span class="text-slate-400 text-[10px] block mb-0.5 uppercase">رقم المعاملة المرجعي:</span>
+                        <span id="refNumber" class="font-bold text-[#0458a9] text-base font-mono tracking-wider">INS-70-12345</span>
+                    </div>
+                    <div class="text-left">
+                        <i class="fa-solid fa-barcode text-3xl text-slate-400 opacity-60"></i>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-x-4 gap-y-3.5">
+                    <div>
+                        <span class="text-slate-400 block mb-0.5 text-[10px]">اسم الموظف:</span>
+                        <span id="resName" class="font-bold text-slate-700 text-xs"></span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block mb-0.5 text-[10px]">الرقم الوظيفي:</span>
+                        <span id="resJob" class="font-bold text-slate-700 text-xs"></span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block mb-0.5 text-[10px]">رقم الهوية:</span>
+                        <span id="resID" class="font-bold text-slate-700 text-xs font-mono"></span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block mb-0.5 text-[10px]">تاريخ الميلاد:</span>
+                        <span id="resDOB" class="font-bold text-slate-700 text-xs font-mono"></span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block mb-0.5 text-[10px]">الحالة الاجتماعية للطلب:</span>
+                        <span id="resStatus" class="font-bold text-slate-700 text-xs"></span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block mb-0.5 text-[10px]">الوالدين المضافين:</span>
+                        <span id="resParents" class="font-bold text-[#76bc21] text-xs"></span>
+                    </div>
+                </div>
+                
+                <div class="bg-blue-50/50 text-[#0458a9] text-[10px] p-3 rounded-xl flex items-start gap-2.5 border border-blue-100/50 leading-relaxed">
+                    <i class="fa-solid fa-shield-halved mt-0.5 text-[#76bc21] text-xs"></i>
+                    <span>تأكيد: سيتم إخضاع البيانات والصور المرفوعة للتدقيق المباشر من قبل قسم الموارد البشرية وإرسال البطاقات والبيانات لشركة التأمين فوراً.</span>
+                </div>
+            </div>
+
+            <!-- بطاقة التهنئة والخاتمة الرسمية الجديدة عند التقديم والاعتماد بنجاح -->
+            <div class="mt-5 p-4 bg-emerald-50/60 border border-emerald-100 text-[#404041] rounded-2xl text-center text-xs leading-relaxed font-bold">
+                <i class="fa-solid fa-heart-pulse text-[#76bc21] text-sm mb-1 block"></i>
+                نشكر لكم تعاونكم وحرصكم على استكمال تعبئة الطلب، ونتمنى لكم ولعائلاتكم دوام الصحة والسلامة.
+            </div>
+
+            <!-- أزرار الإجراء للنجاح (مقتصرة الآن على زر الإغلاق والعودة) -->
+            <div class="mt-5">
+                <button onclick="closeSuccessModal()" class="w-full py-3.5 bg-[#0458a9] hover:bg-[#034687] text-white rounded-xl text-xs font-bold transition-all-custom text-center shadow-md">
+                    موافق، العودة للرئيسية
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار التنبيه السريع المخصص (Toast Notification) -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 bg-slate-800 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2 transform translate-y-20 opacity-0 transition-all duration-300 z-[200]">
+        <span id="toastIcon" class="text-[#76bc21]"><i class="fa-solid fa-circle-check"></i></span>
+        <span id="toastMessage" class="text-xs font-semibold">تم تحديث البيانات بنجاح!</span>
+    </div>
+
+    <!-- تذييل الصفحة بهوية جوال المحدث إلى إدارة الموارد البشرية -->
+    <footer class="bg-[#404041] text-slate-400 text-[11px] sm:text-xs py-6 border-t border-slate-800 text-center space-y-1">
+        <p class="font-bold text-slate-300">إدارة الموارد البشرية</p>
+        <p class="text-slate-500 font-light">شركة الاتصالات الخلوية الفلسطينية "جوال"</p>
+    </footer>
+
+    <script>
+        let dependentRowIndex = 0;
+        let isEditMode = false; // تتبع حالة الاستمارة (جديد أم تعديل قائم)
+
+        // دالة فحص واسترجاع طلب الموظف تلقائياً بمجرد إدخال الرقم الوظيفي
+        function lookupEmployeeRequest(jobVal) {
+            if (jobVal.length < 7) {
+                // إذا تم مسح أو تقليل الرقم الوظيفي، يرجع للحالة الافتراضية
+                if (isEditMode) {
+                    toggleFormMode(false);
+                }
+                return;
+            }
+
+            const records = JSON.parse(localStorage.getItem('insurance_records')) || [];
+            const existingRecord = records.find(r => r.job === jobVal);
+
+            if (existingRecord) {
+                isEditMode = true;
+                toggleFormMode(true);
+                populateForm(existingRecord);
+                showToast("تم العثور على بياناتك القائمة وجاري استعراضها للتحديث... ✨", true);
+            } else {
+                if (isEditMode) {
+                    toggleFormMode(false);
+                }
+            }
+        }
+
+        // تبديل نمط تصميم الاستمارة بين الجديد والتعديل
+        function toggleFormMode(editActive) {
+            const banner = document.getElementById('formModeBanner');
+            const submitBtnText = document.getElementById('submitBtnText');
+            const badge = document.getElementById('formStatusBadge');
+
+            if (editActive) {
+                banner.classList.remove('hidden');
+                submitBtnText.innerText = "اعتماد وتحديث البيانات";
+                badge.innerText = "تعديل طلب قائم";
+                badge.className = "text-xs bg-amber-100 text-amber-800 px-3 py-1.5 rounded-full font-bold animate-pulse";
+            } else {
+                banner.classList.add('hidden');
+                submitBtnText.innerText = "اعتماد الطلب";
+                badge.innerText = "طلب جديد";
+                badge.className = "text-xs bg-blue-100 text-[#0458a9] px-3 py-1.5 rounded-full font-bold";
+                isEditMode = false;
+            }
+        }
+
+        // تعبئة النموذج بالكامل بالبيانات المسترجعة
+        function populateForm(record) {
+            document.getElementById('employeeName').value = record.name || '';
+            document.getElementById('employeeID').value = record.id || '';
+            document.getElementById('employeeDOB').value = record.dob || '';
+            
+            // تحديد الجنس وتطبيق التغييرات لـ UI
+            if (record.gender === "ذكر") {
+                document.getElementById('genderMale').checked = true;
+                handleGenderUIChange('employee', 'ذكر');
+            } else if (record.gender === "أنثى") {
+                document.getElementById('genderFemale').checked = true;
+                handleGenderUIChange('employee', 'أنثى');
+            }
+
+            // استرجاع الصور الشخصية مباشرة برقم الهوية من مخزن الصور المستقل
+            const photosDb = JSON.parse(localStorage.getItem('insurance_photos')) || {};
+            
+            // 1. صورة الموظف
+            const empPhoto = photosDb[record.id] || record.photoBase64;
+            if (empPhoto) {
+                document.getElementById('employeePhotoBase64').value = empPhoto;
+                const preview = document.getElementById('employeePhotoPreview');
+                const container = document.getElementById('employeePhotoContainer');
+                preview.src = empPhoto;
+                container.classList.remove('hidden');
+            }
+
+            // تحديد الحالة الاجتماعية والتابعون
+            if (record.status === "metزوج" || record.status === "متزوج") {
+                toggleSocialStatus('married');
+                const container = document.getElementById('dependentsContainer');
+                // تصفير حاوية التابعين أولاً
+                container.innerHTML = '';
+                
+                if (record.dependents && record.dependents.length > 0) {
+                    record.dependents.forEach(dep => {
+                        addNewDependentRow();
+                        const idx = dependentRowIndex;
+                        
+                        document.getElementById(`depRelation-${idx}`).value = dep.relation;
+                        document.getElementById(`depName-${idx}`).value = dep.name;
+                        document.getElementById(`depID-${idx}`).value = dep.id;
+                        document.getElementById(`depDOB-${idx}`).value = dep.dob;
+                        
+                        if (dep.gender === "ذكر") {
+                            document.getElementById(`depGender-male-${idx}`).checked = true;
+                            handleGenderUIChange(`dep-${idx}`, 'ذكر');
+                        } else if (dep.gender === "أنثى") {
+                            document.getElementById(`depGender-female-${idx}`).checked = true;
+                            handleGenderUIChange(`dep-${idx}`, 'أنثى');
+                        }
+
+                        // استرجاع صور التابعين برقم الهوية
+                        const depPhoto = photosDb[dep.id] || dep.photoBase64;
+                        if (depPhoto) {
+                            document.getElementById(`depPhotoBase64-${idx}`).value = depPhoto;
+                            const depPreview = document.getElementById(`depPhotoPreview-${idx}`);
+                            const depContainer = document.getElementById(`depPhotoContainer-${idx}`);
+                            depPreview.src = depPhoto;
+                            depContainer.classList.remove('hidden');
+                            
+                            // إسناد الصورة المرفوعة داخل الـ input لتخطي التحقق
+                            const fileInput = document.getElementById(`depPhotoInput-${idx}`);
+                            fileInput.required = false; 
+                        }
+                    });
+                }
+            } else {
+                toggleSocialStatus('single');
+            }
+
+            // رعاية الوالدين
+            if (record.addedParents && record.addedParents.length > 0) {
+                toggleParentsSection('yes');
+                
+                if (record.addedParents.includes("الأب")) {
+                    document.getElementById('addFatherCheck').checked = true;
+                    toggleParentForm('father');
+                    document.getElementById('fatherName').value = record.fatherName || '';
+                    document.getElementById('fatherID').value = record.fatherID || '';
+                    document.getElementById('fatherDOB').value = record.fatherDOB || '';
+                    
+                    const fatherPhoto = photosDb[record.fatherID] || record.fatherPhotoBase64;
+                    if (fatherPhoto) {
+                        document.getElementById('fatherPhotoBase64').value = fatherPhoto;
+                        document.getElementById('fatherPhotoPreview').src = fatherPhoto;
+                        document.getElementById('fatherPhotoContainer').classList.remove('hidden');
+                        document.getElementById('fatherPhotoInput').required = false;
+                    }
+                }
+                
+                if (record.addedParents.includes("الأم")) {
+                    document.getElementById('addMotherCheck').checked = true;
+                    toggleParentForm('mother');
+                    document.getElementById('motherName').value = record.motherName || '';
+                    document.getElementById('motherID').value = record.motherID || '';
+                    document.getElementById('motherDOB').value = record.motherDOB || '';
+                    
+                    const motherPhoto = photosDb[record.motherID] || record.motherPhotoBase64;
+                    if (motherPhoto) {
+                        document.getElementById('motherPhotoBase64').value = motherPhoto;
+                        document.getElementById('motherPhotoPreview').src = motherPhoto;
+                        document.getElementById('motherPhotoContainer').classList.remove('hidden');
+                        document.getElementById('motherPhotoInput').required = false;
+                    }
+                }
+            } else {
+                toggleParentsSection('no');
+            }
+        }
+
+        // دالة مخصصة لإضفاء تفاعل لوني مميز على بطاقات الراديو عند الاختيار
+        function handleGenderUIChange(prefix, value) {
+            const maleLabel = document.getElementById(`${prefix}GenderMaleLabel`);
+            const femaleLabel = document.getElementById(`${prefix}GenderFemaleLabel`);
+            
+            if (value === 'ذكر') {
+                if (maleLabel) maleLabel.classList.add('card-active-blue');
+                if (femaleLabel) femaleLabel.classList.remove('card-active-blue');
+            } else {
+                if (femaleLabel) femaleLabel.classList.add('card-active-blue');
+                if (maleLabel) maleLabel.classList.remove('card-active-blue');
+            }
+        }
+
+        // دالة التبديل التفاعلي بين (أعزب / متزوج) مع تلوين البطاقة النشطة
+        function toggleSocialStatus(status) {
+            const wrapper = document.getElementById('dependentsWrapper');
+            const statusSingle = document.getElementById('statusSingle');
+            const statusMarried = document.getElementById('statusMarried');
+            const singleLabel = document.getElementById('statusSingleLabel');
+            const marriedLabel = document.getElementById('statusMarriedLabel');
+
+            if (status === 'married') {
+                statusMarried.checked = true;
+                if (marriedLabel) marriedLabel.classList.add('card-active-blue');
+                if (singleLabel) singleLabel.classList.remove('card-active-blue');
+                
+                wrapper.classList.remove('hidden');
+                setTimeout(() => {
+                    wrapper.classList.remove('opacity-0', 'scale-95');
+                    wrapper.classList.add('opacity-100', 'scale-100');
+                }, 10);
+                setDependentsRequired(true);
+            } else {
+                statusSingle.checked = true;
+                if (singleLabel) singleLabel.classList.add('card-active-blue');
+                if (marriedLabel) marriedLabel.classList.remove('card-active-blue');
+                
+                wrapper.classList.add('opacity-0', 'scale-95');
+                setTimeout(() => {
+                    wrapper.classList.add('hidden');
+                }, 300);
+                setDependentsRequired(false);
+            }
+        }
+
+        // دالة تفعيل/إلغاء تفعيل قسم الوالدين ديناميكياً مع تلوين البطاقة النشطة
+        function toggleParentsSection(status) {
+            const parentsContainer = document.getElementById('parentsContainer');
+            const parentsYes = document.getElementById('parentsYes');
+            const parentsNo = document.getElementById('parentsNo');
+            const yesLabel = document.getElementById('parentsYesLabel');
+            const noLabel = document.getElementById('parentsNoLabel');
+
+            if (status === 'yes') {
+                parentsYes.checked = true;
+                if (yesLabel) yesLabel.classList.add('card-active-green');
+                if (noLabel) noLabel.classList.remove('card-active-green');
+                
+                parentsContainer.classList.remove('hidden');
+                setTimeout(() => {
+                    parentsContainer.classList.remove('opacity-0', 'scale-95');
+                    parentsContainer.classList.add('opacity-100', 'scale-100');
+                }, 10);
+            } else {
+                parentsNo.checked = true;
+                if (noLabel) noLabel.classList.add('card-active-green');
+                if (yesLabel) yesLabel.classList.remove('card-active-green');
+                
+                parentsContainer.classList.add('opacity-0', 'scale-95');
+                setTimeout(() => {
+                    parentsContainer.classList.add('hidden');
+                }, 300);
+                
+                document.getElementById('addFatherCheck').checked = false;
+                document.getElementById('addMotherCheck').checked = false;
+                toggleParentForm('father');
+                toggleParentForm('mother');
+            }
+        }
+
+        // التحكم بظهور حقول الأب أو الأم بشكل منفصل وإدراج/إلغاء الخواص الإلزامية
+        function toggleParentForm(parentType) {
+            const isChecked = document.getElementById(`add${parentType.charAt(0).toUpperCase() + parentType.slice(1)}Check`).checked;
+            const formElement = document.getElementById(`${parentType}Form`);
+            const nameInput = document.getElementById(`${parentType}Name`);
+            const idInput = document.getElementById(`${parentType}ID`);
+            const dobInput = document.getElementById(`${parentType}DOB`);
+            const photoInput = document.getElementById(`${parentType}PhotoInput`);
+
+            if (isChecked) {
+                formElement.classList.remove('hidden');
+                nameInput.required = true;
+                idInput.required = true;
+                dobInput.required = true;
+                // إذا كان لدينا صورة مسترجعة مسبقاً، لا نجعل الملف مطلوباً
+                const currentBase64 = document.getElementById(`${parentType}PhotoBase64`).value;
+                photoInput.required = !currentBase64;
+            } else {
+                formElement.classList.add('hidden');
+                nameInput.required = false;
+                idInput.required = false;
+                dobInput.required = false;
+                photoInput.required = false;
+                
+                nameInput.value = '';
+                idInput.value = '';
+                dobInput.value = '';
+                clearUploadedImage(`${parentType}PhotoInput`, `${parentType}PhotoPreview`, `${parentType}PhotoContainer`, `${parentType}PhotoBase64`);
+                nameInput.classList.remove('border-red-500', 'border-green-500');
+            }
+        }
+
+        // دالة إضافة سطر تابع جديد ديناميكياً مع حقل تاريخ الميلاد والتحقق
+        function addNewDependentRow() {
+            dependentRowIndex++;
+            const container = document.getElementById('dependentsContainer');
+            const noDepAlert = document.getElementById('noDependentsText');
+            
+            noDepAlert.classList.add('hidden');
+
+            const row = document.createElement('div');
+            row.id = `dependent-row-${dependentRowIndex}`;
+            row.className = "bg-slate-50/70 border border-slate-200 rounded-3xl p-5 relative group transition-all hover:border-[#76bc21]/40 hover:shadow-xs";
+            
+            row.innerHTML = `
+                <!-- تخزين صورة التابع المستهدفة كـ Base64 -->
+                <input type="hidden" id="depPhotoBase64-${dependentRowIndex}">
+
+                <!-- زر حذف السطر عائم واحترافي -->
+                <button type="button" onclick="removeDependentRow(${dependentRowIndex})" 
+                    class="absolute top-4 left-4 w-8 h-8 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 flex items-center justify-center transition-all duration-300 shadow-xs border border-red-100">
+                    <i class="fa-solid fa-trash-can text-xs"></i>
+                </button>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 text-right pt-3">
+                    
+                    <!-- صلة القرابة (تم استبعاد الأب والأم لوجود قسم خاص ومفصل لهما) -->
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold text-slate-700">صلة القرابة <span class="text-red-500">*</span></label>
+                        <select id="depRelation-${dependentRowIndex}" onchange="autoSelectGenderByRelationship(${dependentRowIndex}, this.value)" required class="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-2xl focus:ring-2 focus:ring-[#0458a9] focus:border-[#0458a9] text-xs outline-none transition-all duration-300">
+                            <option value="" disabled selected>اختر الصلة...</option>
+                            <option value="زوجة">زوجة / زوج</option>
+                            <option value="ابن">ابن</option>
+                            <option value="ابنه">ابنة</option>
+                        </select>
+                    </div>
+
+                    <!-- الاسم الرباعي للتابع -->
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold text-slate-700">الاسم الرباعي للتابع <span class="text-red-500">*</span></label>
+                        <input type="text" id="depName-${dependentRowIndex}" onchange="validateArabicQuadName(this)" required placeholder="الاسم رباعياً بالكامل" 
+                            class="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-2xl focus:ring-2 focus:ring-[#0458a9] focus:border-[#0458a9] text-xs outline-none transition-all duration-300">
+                    </div>
+
+                    <!-- رقم هوية التابع (9 خانات) -->
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold text-slate-700">رقم هوية التابع <span class="text-red-500">*</span></label>
+                        <input type="text" id="depID-${dependentRowIndex}" required maxlength="9" placeholder="رقم الهوية (9 خانات)" 
+                            oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                            class="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-2xl focus:ring-2 focus:ring-[#0458a9] focus:border-[#0458a9] text-xs outline-none transition-all duration-300">
+                    </div>
+
+                    <!-- تاريخ الميلاد للتابع -->
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold text-slate-700">تاريخ ميلاد التابع <span class="text-red-500">*</span></label>
+                        <div class="relative group">
+                            <span class="absolute right-3.5 top-3 text-slate-400"><i class="fa-solid fa-calendar-days text-sm"></i></span>
+                            <input type="date" id="depDOB-${dependentRowIndex}" required 
+                                class="w-full pr-10 pl-3 py-2.5 bg-white border border-slate-200 rounded-2xl focus:ring-2 focus:ring-[#0458a9] focus:border-[#0458a9] text-xs outline-none text-slate-700 transition-all duration-300">
+                        </div>
+                    </div>
+
+                    <!-- تحديد الجنس للتابع -->
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold text-slate-700">تحديد الجنس <span class="text-red-500">*</span></label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label id="dep-${dependentRowIndex}GenderMaleLabel" class="border border-slate-200 rounded-2xl p-2 bg-white flex items-center justify-center gap-1.5 cursor-pointer hover:bg-slate-50 transition-all text-xs select-none">
+                                <input type="radio" name="depGender-${dependentRowIndex}" id="depGender-male-${dependentRowIndex}" value="ذكر" required onchange="handleGenderUIChange('dep-${dependentRowIndex}', 'ذكر')" class="w-4 h-4 text-[#0458a9] focus:ring-[#0458a9] accent-[#0458a9]">
+                                <span class="font-bold text-slate-700">ذكر</span>
+                            </label>
+                            <label id="dep-${dependentRowIndex}GenderFemaleLabel" class="border border-slate-200 rounded-2xl p-2 bg-white flex items-center justify-center gap-1.5 cursor-pointer hover:bg-slate-50 transition-all text-xs select-none">
+                                <input type="radio" name="depGender-${dependentRowIndex}" id="depGender-female-${dependentRowIndex}" value="أنثى" required onchange="handleGenderUIChange('dep-${dependentRowIndex}', 'أنثى')" class="w-4 h-4 text-[#0458a9] focus:ring-[#0458a9] accent-[#0458a9]">
+                                <span class="font-bold text-slate-700">أنثى</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- صورة التابع -->
+                    <div class="space-y-1.5 md:col-span-1 lg:col-span-3">
+                        <label class="block text-xs font-bold text-slate-700">صورة التابع الشخصية <span class="text-red-500">*</span></label>
+                        <div class="flex flex-col sm:flex-row items-center gap-3 p-3 bg-white border border-slate-200 rounded-2xl">
+                            <label class="flex-grow text-center py-2 px-3 bg-slate-50 border border-dashed border-slate-300 rounded-xl cursor-pointer hover:bg-slate-100 transition-all text-[11px] font-bold text-slate-655 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-camera text-[#0458a9] text-sm"></i>
+                                <span>رفع صورة التابع</span>
+                                <input type="file" id="depPhotoInput-${dependentRowIndex}" accept="image/*" onchange="handleImageUpload(this, 'depPhotoPreview-${dependentRowIndex}', 'depPhotoContainer-${dependentRowIndex}', 'depPhotoBase64-${dependentRowIndex}')" class="hidden">
+                            </label>
+                            <div class="text-[10px] text-slate-400">سيتم حفظ الصورة تلقائياً باسم هوية التابع.</div>
+                            
+                            <!-- معاينة صورة التابع -->
+                            <div id="depPhotoContainer-${dependentRowIndex}" class="hidden w-14 h-14 rounded-xl border-2 border-white ring-2 ring-slate-100 overflow-hidden relative flex-shrink-0 shadow-sm transition-transform duration-300 hover:scale-105">
+                                <img id="depPhotoPreview-${dependentRowIndex}" class="w-full h-full object-cover" src="#" alt="صورة التابع">
+                                <button type="button" onclick="clearUploadedImage('depPhotoInput-${dependentRowIndex}', 'depPhotoPreview-${dependentRowIndex}', 'depPhotoContainer-${dependentRowIndex}', 'depPhotoBase64-${dependentRowIndex}')" class="absolute inset-0 bg-red-600/80 text-white flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity" title="حذف الصورة">
+                                    <i class="fa-solid fa-xmark text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            `;
+            container.appendChild(row);
+        }
+
+        // إزالة سطر تابع معين
+        function removeDependentRow(id) {
+            const row = document.getElementById(`dependent-row-${id}`);
+            if (row) {
+                row.remove();
+            }
+
+            const container = document.getElementById('dependentsContainer');
+            if (container.children.length === 0 || (container.children.length === 1 && container.children[0].id === 'noDependentsText')) {
+                document.getElementById('noDependentsText').classList.remove('hidden');
+            }
+        }
+
+        // إرجاع أو إزالة المتطلبات للحقول بشكل مرن وتجريبي
+        function setDependentsRequired(isRequired) {
+            const container = document.getElementById('dependentsContainer');
+            const selectInputs = container.querySelectorAll('select');
+            const textInputs = container.querySelectorAll('input[type="text"]');
+            const fileInputs = container.querySelectorAll('input[type="file"]');
+            const dateInputs = container.querySelectorAll('input[type="date"]');
+            
+            selectInputs.forEach(input => input.required = isRequired);
+            textInputs.forEach(input => input.required = isRequired);
+            
+            // جعل الفايل المطلوب اختيارياً في حال كانت الصورة مخزنة مسبقاً (Base64)
+            fileInputs.forEach(input => {
+                const rowId = input.id.split('-').pop();
+                const currentBase64 = document.getElementById(`depPhotoBase64-${rowId}`)?.value;
+                input.required = isRequired && !currentBase64;
+            });
+            dateInputs.forEach(input => input.required = isRequired);
+        }
+
+        // تحديد الجنس تلقائياً للتابع بناء على صلته لتبسيط الإدخال (تمت مراجعته ليلائم حذف الأب والأم)
+        function autoSelectGenderByRelationship(id, value) {
+            const maleRadio = document.getElementById(`depGender-male-${id}`);
+            const femaleRadio = document.getElementById(`depGender-female-${id}`);
+            
+            if (value === 'زوجة' || value === 'ابنه') {
+                if (femaleRadio) {
+                    femaleRadio.checked = true;
+                    handleGenderUIChange(`dep-${id}`, 'أنثى');
+                }
+            } else if (value === 'ابن') {
+                if (maleRadio) {
+                    maleRadio.checked = true;
+                    handleGenderUIChange(`dep-${id}`, 'ذكر');
+                }
+            }
+        }
+
+        // دالة معالجة واستعراض الصور فور اختيارها من المستخدم وحفظها كـ Base64
+        function handleImageUpload(input, previewId, containerId, base64HiddenId) {
+            const preview = document.getElementById(previewId);
+            const container = document.getElementById(containerId);
+            const base64Input = document.getElementById(base64HiddenId);
+
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    container.classList.remove('hidden');
+                    if (base64Input) {
+                        base64Input.value = e.target.result;
+                    }
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // إزالة المعاينة واستعادة الحالة الافتراضية لزر رفع الصور
+        function clearUploadedImage(inputId, previewId, containerId, base64HiddenId) {
+            const input = document.getElementById(inputId);
+            const preview = document.getElementById(previewId);
+            const container = document.getElementById(containerId);
+            const base64Input = document.getElementById(base64HiddenId);
+
+            if (input) input.value = '';
+            if (preview) preview.src = '#';
+            if (container) container.classList.add('hidden');
+            if (base64Input) base64Input.value = '';
+        }
+
+        // دالة مخصصة للتحقق من أن الاسم رباعي مكتمل باللغة العربية
+        function validateArabicQuadName(inputElement) {
+            const value = inputElement.value.trim();
+            const words = value.split(/\s+/).filter(word => word.length > 0);
+            
+            if (words.length < 4) {
+                inputElement.classList.add('border-red-550', 'focus:ring-red-500');
+                showToast("يرجى التأكد من كتابة الاسم رباعياً كما هو مذكور في الهوية", false);
+                return false;
+            } else {
+                inputElement.classList.remove('border-red-550', 'focus:ring-red-500');
+                inputElement.classList.add('border-green-500');
+                return true;
+            }
+        }
+
+        // إظهار إشعارات مخصصة
+        function showToast(message, isSuccess = true) {
+            const toast = document.getElementById('toastNotification');
+            const toastMsg = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+            
+            toastMsg.innerText = message;
+            if (isSuccess) {
+                toastIcon.innerHTML = '<i class="fa-solid fa-circle-check text-[#76bc21] text-base"></i>';
+            } else {
+                toastIcon.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-amber-500 text-base"></i>';
+            }
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 4500);
+        }
+
+        // معالجة تسليم الفورم بالكامل وحفظ البيانات محلياً مع تفعيل ميزة التعديل الأحادي للطلب والأرشفة بالهوية
+        function submitForm(event) {
+            event.preventDefault();
+
+            const employeeName = document.getElementById('employeeName');
+            const employeeID = document.getElementById('employeeID').value;
+            const jobID = document.getElementById('jobID').value;
+            const employeeDOB = document.getElementById('employeeDOB').value;
+            const employeePhotoBase64 = document.getElementById('employeePhotoBase64').value;
+            const socialStatus = document.querySelector('input[name="socialStatus"]:checked')?.value || "أعزب";
+            const addParents = document.querySelector('input[name="addParentsRadio"]:checked')?.value || "لا";
+
+            // التأكد أولاً من صحة الاسم الرباعي للموظف
+            if (!validateArabicQuadName(employeeName)) {
+                employeeName.focus();
+                return;
+            }
+
+            // التأكد من طول رقم الهوية (يجب أن يكون 9 خانات بالضبط)
+            if (employeeID.length !== 9) {
+                showToast("يجب أن يتكون رقم الهوية من 9 خانات بالضبط", false);
+                return;
+            }
+
+            // التأكد من طول الرقم الوظيفي (يجب أن يكون 7 خانات كحد أدنى)
+            if (jobID.length < 7) {
+                showToast("يجب أن يتكون الرقم الوظيفي من 7 خانات على الأقل", false);
+                return;
+            }
+
+            // التأكد من رفع صورة الموظف (سواء صورة جديدة أو مسترجعة مسبقاً)
+            if (!employeePhotoBase64) {
+                showToast("يرجى إرفاق الصورة الشخصية الرسمية للموظف", false);
+                return;
+            }
+
+            // التأكد من إدخال تاريخ الميلاد
+            if (!employeeDOB) {
+                showToast("يرجى تحديد تاريخ ميلاد الموظف", false);
+                return;
+            }
+
+            // تجميع وإعداد مصفوفة صور المستفيدين ديناميكياً لتخزينها بشكل مباشر برقم الهوية
+            let photosToSave = {};
+            
+            // 1. صورة الموظف برقم هويته
+            photosToSave[employeeID] = employeePhotoBase64;
+
+            // تخزين التابعين في مصفوفة مخصصة
+            let dependentsData = [];
+
+            // التأكد من صحة بيانات التابعين في حال كان الخيار متزوج
+            if (socialStatus === 'متزوج') {
+                const container = document.getElementById('dependentsContainer');
+                const rowElements = container.querySelectorAll('[id^="dependent-row-"]');
+                
+                if (rowElements.length === 0) {
+                    showToast("يرجى إدراج تابع واحد على الأقل أو تغيير الحالة الاجتماعية لأعزب", false);
+                    return;
+                }
+
+                for (let row of rowElements) {
+                    const rowId = row.id.split('-').pop();
+                    const depNameInput = document.getElementById(`depName-${rowId}`);
+                    const depIDInput = document.getElementById(`depID-${rowId}`);
+                    const depDOBInput = document.getElementById(`depDOB-${rowId}`);
+                    const depRelation = document.getElementById(`depRelation-${rowId}`).value;
+                    const depGender = document.querySelector(`input[name="depGender-${rowId}"]:checked`)?.value || "";
+                    const depPhotoBase64 = document.getElementById(`depPhotoBase64-${rowId}`)?.value || "";
+                    
+                    if (!validateArabicQuadName(depNameInput)) {
+                        depNameInput.focus();
+                        return;
+                    }
+                    if (depIDInput.value.length !== 9) {
+                        showToast(`رقم الهوية للتابع (${depNameInput.value}) يجب أن يتكون من 9 خانات بالضبط`, false);
+                        depIDInput.focus();
+                        return;
+                    }
+                    if (!depDOBInput.value) {
+                        showToast(`يرجى تحديد تاريخ الميلاد للتابع (${depNameInput.value})`, false);
+                        depDOBInput.focus();
+                        return;
+                    }
+                    if (!depPhotoBase64) {
+                        showToast(`يرجى إرفاق الصورة الشخصية للتابع (${depNameInput.value})`, false);
+                        return;
+                    }
+
+                    dependentsData.push({
+                        relation: depRelation,
+                        name: depNameInput.value,
+                        id: depIDInput.value,
+                        dob: depDOBInput.value,
+                        gender: depGender,
+                        photoBase64: depPhotoBase64
+                    });
+
+                    // إضافة صورة التابع برقم هويته الخاصة
+                    photosToSave[depIDInput.value] = depPhotoBase64;
+                }
+            }
+
+            // التحقق والتدقيق من بيانات الوالدين في حال اختيار نعم
+            let parentsList = [];
+            let fatherNameVal = "", fatherIDVal = "", fatherDOBVal = "", fatherPhotoBase64 = "";
+            let motherNameVal = "", motherIDVal = "", motherDOBVal = "", motherPhotoBase64 = "";
+
+            if (addParents === 'نعم') {
+                const fatherChecked = document.getElementById('addFatherCheck').checked;
+                const motherChecked = document.getElementById('addMotherCheck').checked;
+
+                if (!fatherChecked && !motherChecked) {
+                    showToast("لقد اخترت إضافة الوالدين، يرجى تفعيل خيار (الأب أو الأم أو كلاهما) وتعبئة البيانات.", false);
+                    return;
+                }
+
+                if (fatherChecked) {
+                    const fatherName = document.getElementById('fatherName');
+                    fatherIDVal = document.getElementById('fatherID').value;
+                    fatherDOBVal = document.getElementById('fatherDOB').value;
+                    fatherPhotoBase64 = document.getElementById('fatherPhotoBase64').value;
+                    
+                    if (!validateArabicQuadName(fatherName)) {
+                        fatherName.focus();
+                        return;
+                    }
+                    if (fatherIDVal.length !== 9) {
+                        showToast("رقم هوية الأب يجب أن يتكون من 9 خانات بالضبط", false);
+                        document.getElementById('fatherID').focus();
+                        return;
+                    }
+                    if (!fatherDOBVal) {
+                        showToast("يرجى إدخال تاريخ ميلاد الأب", false);
+                        document.getElementById('fatherDOB').focus();
+                        return;
+                    }
+                    if (!fatherPhotoBase64) {
+                        showToast("يرجى إرفاق صورة الأب الشخصية", false);
+                        return;
+                    }
+                    fatherNameVal = fatherName.value;
+                    parentsList.push("الأب");
+
+                    // إضافة صورة الأب برقم هويته
+                    photosToSave[fatherIDVal] = fatherPhotoBase64;
+                }
+
+                if (motherChecked) {
+                    const motherName = document.getElementById('motherName');
+                    motherIDVal = document.getElementById('motherID').value;
+                    motherDOBVal = document.getElementById('motherDOB').value;
+                    motherPhotoBase64 = document.getElementById('motherPhotoBase64').value;
+                    
+                    if (!validateArabicQuadName(motherName)) {
+                        motherName.focus();
+                        return;
+                    }
+                    if (motherIDVal.length !== 9) {
+                        showToast("رقم هوية الأم يجب أن يتكون من 9 خانات بالضبط", false);
+                        document.getElementById('motherID').focus();
+                        return;
+                    }
+                    if (!motherDOBVal) {
+                        showToast("يرجى إدخال تاريخ ميلاد الأم", false);
+                        document.getElementById('motherDOB').focus();
+                        return;
+                    }
+                    if (!motherPhotoBase64) {
+                        showToast("يرجى إرفاق صورة الأم الشخصية", false);
+                        return;
+                    }
+                    motherNameVal = motherName.value;
+                    parentsList.push("الأم");
+
+                    // إضافة صورة الأم برقم هويتها
+                    photosToSave[motherIDVal] = motherPhotoBase64;
+                }
+            }
+
+            // فحص وجود طلب سابق لتطبيق التحديث (تقديم طلب واحد لكل موظف)
+            let previousSubmissions = JSON.parse(localStorage.getItem('insurance_records')) || [];
+            const existingIndex = previousSubmissions.findIndex(r => r.job === jobID);
+
+            let refNumber;
+            if (existingIndex !== -1) {
+                // استخدام نفس المرجع القديم للتحديث
+                refNumber = previousSubmissions[existingIndex].refNumber;
+                document.getElementById('modalTitle').innerText = "تم اعتماد تعديل البيانات بنجاح!";
+                document.getElementById('modalDesc').innerText = "تم تعديل وحفظ بيانات طلبك وتحديث قاعدة بيانات الصور برقم الهوية بنجاح.";
+            } else {
+                // توليد مرجع معاملة جديد للطلب الجديد
+                refNumber = `JW-INS-${Math.floor(10000 + Math.random() * 90000)}`;
+                document.getElementById('modalTitle').innerText = "تم اعتماد الطلب بنجاح!";
+                document.getElementById('modalDesc').innerText = "تم أرشفة الصور برقم الهوية بنجاح وتوثيق الطلب في خوادمنا.";
+            }
+
+            const employeeGender = document.querySelector('input[name="employeeGender"]:checked')?.value || "ذكر";
+
+            // تنسيق تاريخ الميلاد للعرض بالإيصال
+            const formattedDOB = new Date(employeeDOB).toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+
+            // ملء بيانات المعاينة في تذكرة الاستلام بنجاح
+            document.getElementById('refNumber').innerText = refNumber;
+            document.getElementById('resName').innerText = employeeName.value;
+            document.getElementById('resJob').innerText = jobID;
+            document.getElementById('resID').innerText = employeeID;
+            document.getElementById('resDOB').innerText = formattedDOB;
+            document.getElementById('resStatus').innerText = socialStatus;
+            document.getElementById('resParents').innerText = parentsList.length > 0 ? parentsList.join(' و ') : 'لا يوجد';
+
+            // تجميع كائن البيانات للحفظ
+            const record = {
+                refNumber,
+                name: employeeName.value,
+                id: employeeID,
+                job: jobID,
+                dob: employeeDOB,
+                gender: employeeGender,
+                status: socialStatus,
+                dependents: dependentsData.map(d => ({ ...d, photoBase64: "" })), // لحفظ حجم التخزين نعتمد على مخزن الصور المفهرس برقم الهوية
+                addedParents: parentsList,
+                fatherName: fatherNameVal,
+                fatherID: fatherIDVal,
+                fatherDOB: fatherDOBVal,
+                motherName: motherNameVal,
+                motherID: motherIDVal,
+                motherDOB: motherDOBVal,
+                date: new Date().toLocaleDateString('ar-EG')
+            };
+
+            if (existingIndex !== -1) {
+                previousSubmissions[existingIndex] = record;
+            } else {
+                previousSubmissions.push(record);
+            }
+
+            // حفظ بيانات الطلب
+            localStorage.setItem('insurance_records', JSON.stringify(previousSubmissions));
+
+            // حفظ وأرشفة الصور بشكل مستقل ومباشر ومفهرس بأرقام هويات أصحابها
+            let currentPhotosDb = JSON.parse(localStorage.getItem('insurance_photos')) || {};
+            Object.assign(currentPhotosDb, photosToSave);
+            localStorage.setItem('insurance_photos', JSON.stringify(currentPhotosDb));
+
+            // فتح مودال التأكيد والإيصال النهائي
+            openSuccessModal();
+            showToast("تمت أرشفة الصور بنجاح برقم الهوية! 📸", true);
+        }
+
+        function openSuccessModal() {
+            const modal = document.getElementById('successReceiptModal');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.add('opacity-100');
+                modal.querySelector('div').classList.remove('scale-95');
+                modal.querySelector('div').classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeSuccessModal() {
+            const modal = document.getElementById('successReceiptModal');
+            modal.classList.remove('opacity-100');
+            modal.querySelector('div').classList.remove('scale-100');
+            modal.querySelector('div').classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+            
+            resetForm();
+        }
+
+        // طباعة وصل المعاملة لتوثيقه من قبل الموظف كإجراء رسمي
+        function printReceipt() {
+            const receiptContent = document.getElementById('receiptDetails').innerHTML;
+            const originalContent = document.body.innerHTML;
+            
+            document.body.innerHTML = `
+                <div style="direction: rtl; font-family: 'DIN Next LT Arabic', sans-serif; padding: 40px; text-align: right; background: white;">
+                    <div style="text-align: center; margin-bottom: 25px;">
+                        <img src="لوجو -01.png" style="height: 60px; margin-bottom: 15px;" alt="جوال">
+                        <h2 style="color: #0458a9; margin-bottom: 5px;">وصل إيداع وتأكيد طلب التأمين الصحي</h2>
+                        <p style="font-size: 14px; color: #76bc21; font-weight: bold;">بوابة الخدمات الإلكترونية - شؤون الموظفين</p>
+                    </div>
+                    <hr style="border: 0; border-top: 2px solid #76bc21; margin-bottom: 30px;">
+                    ${receiptContent}
+                    <div style="margin-top: 50px; text-align: center; font-size: 11px; color: #404041;">
+                        <p>هذا الوصل معتمد إلكترونياً من نظام شؤون موظفي شركة جوال، ولا يتطلب توقيعاً يدوياً.</p>
+                        <p style="margin-top: 5px; color: #94a3b8;">تاريخ المعاملة: ${new Date().toLocaleDateString('ar-EG')}</p>
+                    </div>
+                </div>
+            `;
+            
+            window.print();
+            
+            // استرجاع محتوى الصفحة الأساسي بعد انتهاء الطباعة
+            document.body.innerHTML = originalContent;
+            window.location.reload();
+        }
+
+        // إعادة ضبط النموذج وحذف كافة المدخلات والعودة إلى نمط التقديم الافتراضي
+        function resetForm() {
+            document.getElementById('insuranceRenewalForm').reset();
+            
+            // إخفاء وحذف صور الموظف والوالدين
+            clearUploadedImage('employeePhotoInput', 'employeePhotoPreview', 'employeePhotoContainer', 'employeePhotoBase64');
+            clearUploadedImage('fatherPhotoInput', 'fatherPhotoPreview', 'fatherPhotoContainer', 'fatherPhotoBase64');
+            clearUploadedImage('motherPhotoInput', 'motherPhotoPreview', 'motherPhotoContainer', 'motherPhotoBase64');
+            
+            // تصفير تأثيرات البطاقات اللولبية
+            const maleLabel = document.getElementById('employeeGenderMaleLabel');
+            const femaleLabel = document.getElementById('employeeGenderFemaleLabel');
+            if (maleLabel) maleLabel.classList.remove('card-active-blue');
+            if (femaleLabel) femaleLabel.classList.remove('card-active-blue');
+            
+            // تنظيف قائمة التابعين بالكامل وإعادتها للافتراضي
+            const container = document.getElementById('dependentsContainer');
+            container.innerHTML = `
+                <div id="noDependentsText" class="text-center py-8 text-slate-400 bg-slate-50 rounded-2xl border border-dashed border-slate-200">
+                    <i class="fa-solid fa-users-slash text-3xl mb-2 text-slate-300"></i>
+                    <p class="text-xs font-medium">لم يتم إضافة أي تابعين بعد.</p>
+                    <p class="text-[11px] text-slate-400 mt-1">اضغط على زر "إضافة تابع جديد" لإدراج المستفيدين من عائلتك.</p>
+                </div>
+            `;
+            
+            toggleSocialStatus('single');
+            toggleParentsSection('no');
+            toggleFormMode(false);
+        }
+    </script>
+</body>
+</html>
